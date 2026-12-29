@@ -2,8 +2,7 @@ import { defineConfig } from "astro/config";
 import tailwindcss from "@tailwindcss/vite";
 
 export default defineConfig({
-  // Set `site` to the production URL to emit canonical and og:image tags.
-  // site: "https://example.com",
+  site: "https://g0-portfolio.mapache.work",
   markdown: { syntaxHighlight: false },
   vite: { plugins: [tailwindcss()] },
 });
