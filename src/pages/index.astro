@@ -1,0 +1,25 @@
+---
+import Hero from "../components/Hero.astro";
+import ProfileSection from "../components/ProfileSection.astro";
+import SkillsSection from "../components/SkillsSection.astro";
+import TimelineSection from "../components/TimelineSection.astro";
+import { name, role } from "../data/profile.ts";
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="Home" description={`${name}. ${role}`}>
+  <div class="space-y-12">
+    <Hero />
+
+    <div class="grid grid-cols-1 md:grid-cols-[20rem_1fr] gap-8 items-start">
+      <aside class="md:sticky md:top-20 self-start order-2 md:order-1">
+        <SkillsSection />
+      </aside>
+
+      <div class="flex flex-col gap-12 order-1 md:order-2">
+        <ProfileSection />
+        <TimelineSection />
+      </div>
+    </div>
+  </div>
+</Base>

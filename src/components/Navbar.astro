@@ -1,0 +1,44 @@
+---
+import { name } from "../data/profile.ts";
+
+const links = [
+  { href: "/", label: "Home", match: /^\/$/ },
+  { href: "/projects/", label: "Projects", match: /^\/projects(\/|$)/ },
+  { href: "/blog/", label: "Blog", match: /^\/(blog|posts)(\/|$)/ },
+];
+const path = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 bg-zinc-900 backdrop-blur border-b border-zinc-800">
+  <nav class="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
+    <a href="/" class="hover:opacity-80 transition-opacity">
+      <img
+        src="/assets/profile.png"
+        alt={name}
+        width="96"
+        height="96"
+        class="h-8 w-8 rounded-full"
+      />
+    </a>
+    <ul class="flex items-center gap-2">
+      {
+        links.map(({ href, label, match }) => (
+          <li>
+            <a
+              href={href}
+              aria-current={match.test(path) ? "true" : undefined}
+              class:list={[
+                "px-3 py-2 text-sm font-medium transition-colors hover:text-white",
+                match.test(path)
+                  ? "text-white border-b-2 border-white"
+                  : "text-zinc-400",
+              ]}
+            >
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+</header>

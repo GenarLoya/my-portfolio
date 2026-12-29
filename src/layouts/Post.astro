@@ -1,0 +1,27 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Card from "../components/Card.astro";
+import { formatDateLong } from "../utils/format-date.ts";
+import Base from "./Base.astro";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { title, description, date } = Astro.props.post.data;
+---
+
+<Base title={title} description={description} type="article">
+  <article class="py-12 w-full">
+    <header class="mb-8">
+      <p class="text-sm text-zinc-500">{formatDateLong(date)}</p>
+      <h1 class="mt-2 text-4xl md:text-5xl font-bold tracking-tight text-white">
+        {title}
+      </h1>
+    </header>
+
+    <Card class="w-full">
+      <div class="md-content"><slot /></div>
+    </Card>
+  </article>
+</Base>

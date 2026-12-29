@@ -1,0 +1,21 @@
+---
+interface Props {
+  href?: string;
+  class?: string;
+}
+
+const { href, class: className } = Astro.props;
+const base = "rounded-lg border border-zinc-800 bg-zinc-900/60 backdrop-blur-md";
+---
+
+{
+  href ? (
+    <a href={href} class:list={["block", base, className ?? "p-6"]}>
+      <slot />
+    </a>
+  ) : (
+    <div class:list={[base, "p-6", className]}>
+      <slot />
+    </div>
+  )
+}

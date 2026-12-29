@@ -1,0 +1,4 @@
+minimumReleaseAgeExclude:
+  - '@astrojs/runtime@0.1.6'
+  - '@astrojs/vite-plugin-astro@0.1.9'
+  - astro@7.5.4
