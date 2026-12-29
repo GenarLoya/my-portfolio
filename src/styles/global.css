@@ -5,6 +5,12 @@
     font-family: "JetBrains Mono", monospace;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
 .md-content {
     color: rgb(212 212 216);
 }

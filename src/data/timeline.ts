@@ -10,7 +10,7 @@ export type TimelineItem = {
   org: string;
   location: string;
   note?: string;
-  bullets?: string[];
+  bullets?: { title: string; text: string }[];
 };
 
 export const timeline: TimelineItem[] = ([

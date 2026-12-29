@@ -1,25 +1,92 @@
 ---
 import { skills } from "../data/skills.ts";
 import Section from "./Section.astro";
+
+const colors = ["251 176 36", "64 156 255", "239 68 68", "74 222 128", "226 232 240", "192 132 252"];
 ---
 
-<Section title="Conocimientos Técnicos">
-  <div class="flex flex-col gap-6">
-    {
-      skills.map((group) => (
-        <div>
-          <h3 class="text-xs uppercase tracking-widest text-zinc-500 mb-3">
-            {group.label}
-          </h3>
-          <div class="flex flex-wrap gap-2">
-            {group.items.map((item) => (
-              <span class="px-2.5 py-1 text-xs rounded-md bg-zinc-800/60 border border-zinc-700 text-zinc-200">
-                {item}
-              </span>
-            ))}
+<div id="skills" class="scroll-mt-20">
+  <Section title="Conocimientos Técnicos">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-8 pt-2">
+      {
+        skills.map((group, i) => (
+          <div style={`--lamp: ${colors[i % colors.length]}`}>
+            <h3 class="mb-3 text-lg font-semibold text-white">{group.label}</h3>
+            <ul class="flex flex-wrap gap-2">
+              {group.items.map((item) => (
+                <li class="skill" data-skill>
+                  {item}
+                </li>
+              ))}
+            </ul>
           </div>
-        </div>
-      ))
+        ))
+      }
+    </div>
+  </Section>
+</div>
+
+<style>
+  /* --lit goes from 0 (off) to 1 (fully lit) and is set by the script below. */
+  .skill {
+    --lit: 0;
+    --glow: calc(var(--lit) * 100%);
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.75rem;
+    font-size: 0.8125rem;
+    border-radius: 0.25rem;
+    color: color-mix(in srgb, white var(--glow), rgb(212 212 216));
+    border: 1px solid color-mix(in srgb, rgb(var(--lamp)) var(--glow), rgb(63 63 70));
+    background: rgb(var(--lamp) / calc(0.03 + var(--lit) * 0.2));
+    transition: color 0.3s, border-color 0.3s, background-color 0.3s;
+  }
+
+  .skill::before {
+    content: "";
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: rgb(var(--lamp) / calc(0.3 + var(--lit) * 0.7));
+    box-shadow: 0 0 0.75rem rgb(var(--lamp) / var(--lit));
+    transition: background-color 0.3s, box-shadow 0.3s;
+  }
+</style>
+
+<script>
+  const REACH = 190; // Pixels from the pointer at which a skill stops being lit.
+  const panel = document.querySelector<HTMLElement>("#skills")!;
+  const items = [...panel.querySelectorAll<HTMLElement>("[data-skill]")];
+  const light = (item: HTMLElement, level: number) =>
+    item.style.setProperty("--lit", level.toFixed(2));
+
+  // The closest skill lights up fully and its neighbors less.
+  function lightAround(event: PointerEvent) {
+    for (const item of items) {
+      const box = item.getBoundingClientRect();
+      const dx = Math.max(box.left - event.clientX, 0, event.clientX - box.right);
+      const dy = Math.max(box.top - event.clientY, 0, event.clientY - box.bottom);
+      light(item, Math.max(0, 1 - Math.hypot(dx, dy) / REACH) ** 2);
     }
-  </div>
-</Section>
+  }
+  panel.addEventListener("pointermove", lightAround);
+  panel.addEventListener("pointerdown", lightAround);
+  panel.addEventListener("pointerleave", () => items.forEach((item) => light(item, 0)));
+
+  // Switch the panel on, one skill after another, the first time it is reached.
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        items.forEach((item, i) => {
+          setTimeout(() => light(item, 1), i * 70);
+          setTimeout(() => light(item, 0), i * 70 + 600);
+        });
+      },
+      { threshold: 0.4 },
+    );
+    observer.observe(panel);
+  }
+</script>

@@ -1,8 +1,17 @@
 ---
 import { profileCopy } from "../data/profile-copy.ts";
-import Section from "./Section.astro";
+
+const [lead, ...rest] = profileCopy.split(/(?<=\.) /);
 ---
 
-<Section title="Perfil Profesional">
-  <p class="text-zinc-300 leading-relaxed text-pretty">{profileCopy}</p>
-</Section>
+<section>
+  <h2 class="text-3xl md:text-4xl font-bold tracking-tight text-white">
+    Perfil profesional
+  </h2>
+  <p class="mt-8 max-w-5xl text-xl md:text-2xl leading-relaxed text-white text-pretty">
+    {lead}
+  </p>
+  <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4 text-zinc-400 leading-relaxed">
+    {rest.map((sentence) => <p class="text-pretty">{sentence}</p>)}
+  </div>
+</section>
